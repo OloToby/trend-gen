@@ -1,13 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Trend-Gen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Transformez un morceau en courte vidéo verticale. Tout se passe dans le navigateur." />
+    <link rel="icon" href="data:," />
+    <title>Trend-Gen, un extrait en vidéo verticale</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main>
+      <section class="panel">
+        <h1>Trend‑Gen</h1>
+        <p class="lead">Un morceau entre, une vidéo verticale sort. Rien n’est envoyé.</p>
+
+        <h2>1. Le morceau</h2>
+        <label class="file">Choisir un fichier audio<input id="file" type="file" accept="audio/*" /></label>
+        <button id="demo" type="button" class="link">Utiliser l’extrait de synthèse</button>
+
+        <h2>2. L’extrait</h2>
+        <label>Durée
+          <select id="length"><option value="7">7 secondes</option><option value="15" selected>15 secondes</option><option value="30">30 secondes</option></select>
+        </label>
+        <div id="clips" role="radiogroup" aria-label="Passages proposés"></div>
+
+        <h2>3. Le texte</h2>
+        <label>Titre<input id="title" maxlength="40" value="Titre du morceau" /></label>
+        <label>Artiste<input id="artist" maxlength="40" value="Nom d’artiste" /></label>
+        <label class="check"><input id="zones" type="checkbox" checked /> Montrer les zones masquées par l’interface des applications</label>
+
+        <h2>4. La vidéo</h2>
+        <div class="row">
+          <button id="play" type="button" disabled>Écouter</button>
+          <button id="render" type="button" class="primary" disabled>Créer la vidéo</button>
+        </div>
+        <p id="status" role="status">Choisissez un morceau pour commencer.</p>
+        <p id="result"></p>
+        <p class="note">La création dure le temps de l’extrait : gardez l’onglet visible. Le format dépend du navigateur (MP4 ou WebM). Publiez uniquement une musique dont vous avez les droits.</p>
+      </section>
+      <div class="stage"><canvas id="view" width="720" height="1280" role="img" aria-label="Aperçu de la vidéo"></canvas></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
